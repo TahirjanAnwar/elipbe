@@ -63,6 +63,7 @@ export const T = {
   fStart: ['start', 'begin', 'baş', 'أول', 'بېشى'],
   fMiddle: ['middle', 'midden', 'orta', 'وسط', 'ئوتتۇرىسى'],
   fEnd: ['end', 'eind', 'son', 'آخر', 'ئاخىرى'],
+  lamAlef: ['Together, these two letters make one special shape', 'Samen maken deze twee letters één speciale vorm', 'Bu iki harf yan yana gelince özel bir şekil olur', 'هذان الحرفان معًا يُكتبان بشكل خاص', 'بۇ ئىككى ھەرىپ قوشۇلسا، ئالاھىدە شەكىلدە يېزىلىدۇ'],
   chair: ['At the start of a word, a vowel sits on the chair ئ', 'Aan het begin van een woord zit een klinker op het stoeltje ئ', 'Kelime başında ünlü harf ئ sandalyesine oturur', 'في أول الكلمة يجلس حرف العلّة على الكرسي ئ', 'سۆز بېشىدا سوزۇق تاۋۇش «ئ» ئورۇندۇقىدا ئولتۇرىدۇ'],
   traceHint: ['Trace the dotted letter with your finger', 'Volg de gestippelde letter met je vinger', 'Noktalı harfi parmağınla çiz', 'تتبّع الحرف المنقّط بإصبعك', 'چېكىتلىك ھەرىپنى بارمىقىڭ بىلەن سىز'],
   tryAgain: ['Try again', 'Probeer opnieuw', 'Tekrar dene', 'حاول مرة أخرى', 'يەنە بىر قېتىم'],

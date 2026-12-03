@@ -123,6 +123,7 @@ register('lesson', (root, { pid, id, from }) => {
       h('div', { class: 'forms', dir: 'rtl' }, shapes.map(([k, s]) =>
         h('div', { class: 'form' }, h('span', { class: 'ug letter', html: esc(s) }), h('small', {}, t(k))))),
       l.v ? h('p', { class: 'chair-note' }, t('chair')) : null,
+      l.ch === 'ل' ? lamAlef() : null,
       big ? h('div', { class: 'examples' }, examples(l).map(x =>
         h('button', { class: 'example card', onclick: () => playVoice(wordKey(x)) },
           h('span', { class: 'pic', html: pic(x) }),
@@ -136,6 +137,19 @@ register('lesson', (root, { pid, id, from }) => {
       if (await playVoice(letterKey(l))) await sleep(350);
       if (me === tok) playVoice(wordKey(w));
     })();
+  }
+
+  // ل and ا make one special shape, لا (ا is learned before ل). Tap it to hear لا.
+  function lamAlef() {
+    const [cv, cc] = randomColors(2);
+    return h('button', { class: 'lam-alef card', onclick: () => playVoice(sylKey('لا')) },
+      h('span', {}, t('lamAlef')),
+      h('span', { class: 'join-eq', dir: 'rtl' },
+        h('span', { class: 'ug letter', style: `color:${cc}` }, 'ل'),
+        h('span', { class: 'op' }, '+'),
+        h('span', { class: 'ug letter', style: `color:${cv}` }, 'ا'),
+        h('span', { class: 'op' }, '='),
+        h('span', { class: 'ug letter', style: `color:${cv}` }, 'لا')));
   }
 
   // 2. Trace the letter with a finger.

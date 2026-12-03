@@ -94,9 +94,14 @@ export function randomColors(n) {
   return out;
 }
 
+// ل followed by ا is written as one joined shape: لا. A coloured piece must never cut between the two,
+// or the browser draws two loose letters instead of لا.
+const lamAlef = (cs, i) => cs[i] === 'ل' && cs[i + 1] === 'ا';
+
 // Groups of letter indexes for a word: each run of vowel (with its chair) or consonants.
+// The ل of لا goes with its vowel, so لا stays one piece.
 function vowelRuns(cs) {
-  const kind = cs.map((c, i) => (VOWELS.has(c) || (c === HAMZA && VOWELS.has(cs[i + 1]))) ? 'v' : 'c');
+  const kind = cs.map((c, i) => (VOWELS.has(c) || (c === HAMZA && VOWELS.has(cs[i + 1])) || lamAlef(cs, i)) ? 'v' : 'c');
   const runs = [];
   kind.forEach((k, i) => {
     if (runs.length && runs.at(-1).k === k) runs.at(-1).b = i + 1;
@@ -135,12 +140,14 @@ export function colorSentence(text) {
   }).join('');
 }
 
-// A word with one letter highlighted (for a vowel, its chair ئ is highlighted too).
+// A word with one letter highlighted (for a vowel, its chair ئ is highlighted too;
+// in لا both letters light up, because لا is one shape).
 export function highlight(word, ch, cls = 'hl') {
   const cs = chars(word);
+  const hit = cs.map((c, i) => c === ch || (c === HAMZA && cs[i + 1] === ch && VOWELS.has(ch)));
+  cs.forEach((c, i) => { if (lamAlef(cs, i) && (hit[i] || hit[i + 1])) hit[i] = hit[i + 1] = true; });
   const runs = [];
-  cs.forEach((c, i) => {
-    const on = c === ch || (c === HAMZA && cs[i + 1] === ch && VOWELS.has(ch));
+  hit.forEach((on, i) => {
     if (runs.length && runs.at(-1).on === on) runs.at(-1).b = i + 1;
     else runs.push({ on, a: i, b: i + 1 });
   });

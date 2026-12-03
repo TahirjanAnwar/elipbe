@@ -314,6 +314,7 @@ html[lang="ug"] .tile-sub { display: none; }
 .form .letter { font-size: 2.6rem; color: var(--blue); line-height: 1.5; }
 .form small { color: var(--muted); font-weight: 700; }
 .chair-note { margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; background: #EAF3FF; color: #174A9C; font-weight: 600; text-align: center; max-width: 520px; }
+.lam-alef { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 14px; padding: 12px 18px; border: 0; font: inherit; font-weight: 600; color: #174A9C; cursor: pointer; max-width: 520px; text-align: center; }
 .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; margin-top: 14px; }
 .example { border: 0; display: flex; flex-direction: column; align-items: center; padding: 8px; }
 .example .pic { font-size: 2.2rem; }
