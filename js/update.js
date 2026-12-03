@@ -57,7 +57,8 @@ export function autoCheck() {
   if (navigator.onLine !== false) setTimeout(() => checkForUpdate().catch(() => {}), 2500);
 }
 
-function waitInstalled(sw, ms = 90000) {
+// Up to 3 minutes: the first update with the built-in voice downloads about 3.5 MB.
+function waitInstalled(sw, ms = 180000) {
   return new Promise((resolve, reject) => {
     const ok = () => ['installed', 'activating', 'activated'].includes(sw.state);
     if (ok()) return resolve();

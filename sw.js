@@ -1,7 +1,7 @@
 // Elipbe's service worker: keeps the whole app on the device so it works without internet.
 // A new version is only installed when VERSION below changes; the update button in the app
 // then switches to it. Children's progress and recordings are not stored here and are kept.
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const CACHE = 'elipbe-' + VERSION;
 const FILES = [
   './',
@@ -33,11 +33,35 @@ const FILES = [
   'icons/maskable-512.png',
   'icons/apple-touch-icon.png',
   'icons/favicon-32.png',
+  'voices/voices.json',
+  'voices/voices-1ddd24f0.mp3',
 ];
 
+// Files with a hash of their content in the name (the voice pack) never change, so a new version
+// takes them from the old version's cache instead of downloading them again.
+const HASHED = /-[0-9a-f]{8}\.\w+$/;
+async function oldCopy(f) {
+  for (const k of await caches.keys()) {
+    if (!k.startsWith('elipbe-') || k === CACHE) continue;
+    const hit = await (await caches.open(k)).match(f);
+    if (hit) return hit;
+  }
+  return null;
+}
+
 self.addEventListener('install', e => {
-  // 'reload' skips the browser's HTTP cache, so a new version gets fresh files.
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await Promise.all(FILES.map(async f => {
+      const hashed = HASHED.test(f);
+      const old = hashed && await oldCopy(f);
+      if (old) return c.put(f, old);
+      // 'reload' skips the browser's HTTP cache, so a new version gets fresh files.
+      const res = await fetch(new Request(f, { cache: hashed ? 'default' : 'reload' }));
+      if (!res.ok) throw new Error(`${f}: ${res.status}`);
+      await c.put(f, res);
+    }));
+  })());
 });
 
 self.addEventListener('activate', e => {

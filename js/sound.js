@@ -1,5 +1,5 @@
-// Sounds: little game effects (made in code, no files), playing the parent's recordings,
-// and recording new ones (cleaned up and saved as small WAV files that play on every device).
+// Sounds: little game effects (made in code, no files), playing the parent's recordings (built in,
+// or made on this device), and recording new ones (cleaned up and saved as small WAV files).
 import { S, voiceGet, voicePut, voiceDel, voiceKeys } from './store.js';
 
 let ctx = null;
@@ -36,13 +36,38 @@ export function play(name) {
 }
 
 // ---------- recordings ----------
+// Two kinds: the voice that comes with the app (voices/, made from a parent's recordings with
+// tools/voicepack.mjs) and recordings made on this device. A recording made here is played first.
 let keys = new Set();
-export async function loadVoiceKeys() {
-  try { keys = new Set(await voiceKeys()); } catch { keys = new Set(); }
+let pack = { items: {} };
+let packAudio = null;
+async function loadPack() {
+  try {
+    const r = await fetch('voices/voices.json');
+    if (r.ok) pack = await r.json();
+  } catch { /* first visit without internet: no built-in voice yet */ }
 }
-export const hasVoice = key => keys.has(key);
-export const voiceCount = list => list.filter(k => keys.has(k)).length;
-export const allVoiceKeys = () => [...keys];
+const packData = () => packAudio || (packAudio = fetch('voices/' + pack.file)
+  .then(r => { if (!r.ok) throw new Error('voices ' + r.status); return r.arrayBuffer(); })
+  .catch(e => { packAudio = null; throw e; }));
+async function builtIn(key) {
+  const at = pack.items[key];
+  if (!at) return null;
+  return new Blob([new Uint8Array(await packData(), at[0], at[1])], { type: pack.type || 'audio/mpeg' });
+}
+
+export async function loadVoiceKeys() {
+  const own = (async () => { try { return new Set(await voiceKeys()); } catch { return new Set(); } })();
+  [keys] = await Promise.all([own, pack.file ? null : loadPack()]);
+  // When the app is on the device, get the built-in voice ready now, so the first tap plays at once.
+  if (pack.file && navigator.serviceWorker && navigator.serviceWorker.controller) packData().catch(() => {});
+}
+export const hasVoice = key => keys.has(key) || !!pack.items[key];
+export const ownVoice = key => keys.has(key);
+export const builtInCount = () => Object.keys(pack.items).length;
+export const anyVoice = () => keys.size > 0 || builtInCount() > 0;
+export const voiceCount = list => list.filter(hasVoice).length;
+export const allVoiceKeys = () => [...keys]; // only the recordings made on this device
 
 let current = null;
 export function stopVoice() {
@@ -50,8 +75,8 @@ export function stopVoice() {
 }
 // Plays a recording; resolves when it has finished (false when there is none).
 export async function playVoice(key) {
-  if (!keys.has(key)) return false;
-  const blob = await voiceGet(key);
+  let blob = null;
+  try { blob = (keys.has(key) && await voiceGet(key)) || await builtIn(key); } catch { blob = null; }
   if (!blob) return false;
   stopVoice();
   const url = URL.createObjectURL(blob);

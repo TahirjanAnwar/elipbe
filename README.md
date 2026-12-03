@@ -28,8 +28,9 @@ Hold the **Parents** gear button for a moment to open the parents' corner:
 
 - **Language** of the app: English, Nederlands, Türkçe, العربية, ئۇيغۇرچە.
 - **Children**: add, change, start over, delete.
-- **Your voice**: record the letter names, words, syllables, sentences and praise in your own voice.
-  "Record the missing ones" goes through them one by one. Recordings stay on this device.
+- **Your voice**: the app comes with a parent's voice for the letter names, words, syllables, sentences
+  and praise. You can record your own voice for any of them: on that device your recording is played instead.
+  "Record the missing ones" goes through the ones that have no voice yet. Recordings stay on this device.
 - **Voice file**: save all recordings to one file and load it on another phone or tablet.
 - **Progress**: letters learned, stars, days in a row, and what to practise more.
 - **Check for updates**: also on the start screen.
@@ -46,8 +47,13 @@ and restarts. Children's progress and recordings are kept.
 To publish a new version:
 
 1. Change the version number in `js/version.js`, `version.json` and `sw.js` (all three the same).
-2. Run `node tools/check.mjs` (it checks the words, the texts, the version and the offline file list).
+2. Run `node tools/check.mjs` (it checks the words, the texts, the version, the offline file list
+   and the built-in voice).
 3. Commit and push. The online copy is updated, and the apps on the phones find it with **Check for updates**.
+
+To change the built-in voice: record in the app, save the voice file (Parents → **Save voice file**), then run
+`node tools/voicepack.mjs <voice file>` (needs [ffmpeg](https://ffmpeg.org)) and publish a new version as above.
+It keeps only the recordings the app uses and turns them into small MP3s in one file (about 3 MB).
 
 ## Run it on this computer
 
@@ -65,7 +71,9 @@ Then open http://localhost:8765.
 - `js/uy.js`: Uyghur script helpers (letter shapes, syllables, Latin letters, coloured pieces).
 - `js/lesson.js`, `js/read.js`, `js/games.js`, `js/parent.js`, `js/app.js`: the screens.
 - `js/update.js`, `sw.js`, `version.json`: offline use and the update button.
-- `fonts/`: the Uyghur fonts. `icons/`: app icons. `tools/`: the check script and a small test server.
+- `voices/`: the built-in voice: all recordings in one MP3 file, and `voices.json` (where each one is).
+- `fonts/`: the Uyghur fonts. `icons/`: app icons.
+- `tools/`: the check script, the voice pack builder and a small test server.
 
 ## Credits
 
@@ -75,5 +83,7 @@ Then open http://localhost:8765.
 - Fonts: UKIJ Tuz Qara, UKIJ Elipbe and UKIJ Elipbe Chekitlik by the Uyghur Computer Science Association (UKIJ),
   OFL-1.1 or LGPL-3. See `fonts/UKIJ-LICENSE.txt`.
 - Icons: shapes from [Tabler Icons](https://tabler.io/icons) (MIT).
+- Voice: the recordings in `voices/` are the author's own voice, made for this app. Please do not reuse them
+  anywhere else.
 
 Everything stays on the device: no accounts, no tracking, no ads.

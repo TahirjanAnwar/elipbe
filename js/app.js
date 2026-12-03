@@ -5,7 +5,7 @@ import { S, profile, weekStars, streak, learnedIds } from './store.js';
 import { BY_ID, LETTERS, WORD } from './data.js';
 import { colorSyllables, randomColors } from './uy.js';
 import { h, icon, topbar, dual } from './ui.js';
-import { loadVoiceKeys, allVoiceKeys, playVoice, play } from './sound.js';
+import { loadVoiceKeys, anyVoice, playVoice, play } from './sound.js';
 import { nextLetterId, wordKey } from './learn.js';
 import { VERSION } from './version.js';
 import { registerSW, autoCheck, updateButton, updateBanner } from './update.js';
@@ -74,7 +74,7 @@ register('home', (root, { pid }) => {
     tile('📖', 'قوشۇپ ئوقۇش', 'read', null, () => go('read', { pid })),
     tile('🎮', 'ئويۇنلار', 'games', null, () => go('games', { pid })),
     tile('🏅', 'مۇكاپاتلار', 'stickers', n ? String(n) : null, () => go('stickers', { pid }))));
-  if (!allVoiceKeys().length) root.append(h('p', { class: 'tip' }, '💡 ', t('parentTip')));
+  if (!anyVoice()) root.append(h('p', { class: 'tip' }, '💡 ', t('parentTip')));
 });
 
 // ---------- the sticker book (in alphabet order) ----------

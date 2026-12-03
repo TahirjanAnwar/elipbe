@@ -6,7 +6,7 @@ import { S, save, addProfile, removeProfile, resetProfile, learnedIds, streak } 
 import { BY_ID, BY_CH, ORDER, WORDS, SENTENCES, PRAISE, TRY_AGAIN, AVATARS, VOWEL_ORDER, CONSONANT_ORDER } from './data.js';
 import { latin, lettersOf, HAMZA } from './uy.js';
 import { h, icon, iconBtn, topbar, toast, modal, confirmBox, add } from './ui.js';
-import { play, playVoice, hasVoice, voiceCount, allVoiceKeys, startRecording, cleanRecording, saveVoice, deleteVoice, exportVoices, importVoices, stopVoice } from './sound.js';
+import { play, playVoice, hasVoice, ownVoice, builtInCount, voiceCount, allVoiceKeys, startRecording, cleanRecording, saveVoice, deleteVoice, exportVoices, importVoices, stopVoice } from './sound.js';
 import { letterKey, wordKey, sylKey } from './learn.js';
 import { sentKey } from './read.js';
 import { VERSION } from './version.js';
@@ -179,7 +179,7 @@ register('voice', (root, { cat }) => {
         h('span', { class: 'vbtns' },
           has ? iconBtn('play', t('hear'), () => playVoice(it.key)) : null,
           iconBtn('mic', t('record'), () => recordWizard([it], { single: true, max: C.max, onClose: refresh }), 'rec'),
-          has ? iconBtn('trash', t('del'), async () => { await deleteVoice(it.key); refresh(); }) : null));
+          ownVoice(it.key) ? iconBtn('trash', t('del'), async () => { await deleteVoice(it.key); refresh(); }) : null));
     }));
   }
   refresh();
@@ -231,6 +231,7 @@ register('parent', root => {
 
   page.append(section(t('voice'),
     h('p', { class: 'muted' }, t('voiceIntro')),
+    builtInCount() ? h('p', { class: 'muted' }, t('voiceBuiltIn', { n: builtInCount() })) : null,
     h('div', { class: 'vcats' }, CATS.map(C => {
       const keys = C.items().map(x => x.key);
       const n = voiceCount(keys);

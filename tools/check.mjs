@@ -1,6 +1,6 @@
 // Checks Elipbe before a release: the Uyghur data, the UI texts, and that the version
 // and the offline file list in sw.js match the files in the folder.  Run: node tools/check.mjs
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,12 +8,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(join(ROOT, f), 'utf8');
 let errors = 0;
 const bad = msg => { errors++; console.log('  ✗ ' + msg); };
+const warn = msg => console.log('  ! ' + msg);
 
 // i18n.js reads saved settings when it loads; give it an empty store.
 const mem = {};
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } } });
 
 const D = await import('../js/data.js');
+const { usedVoiceKeys } = await import('./voicekeys.mjs');
 const U = await import('../js/uy.js');
 const I = await import('../js/i18n.js');
 
@@ -74,9 +76,28 @@ const need = [
   ...readdirSync(join(ROOT, 'css')).map(f => 'css/' + f),
   ...readdirSync(join(ROOT, 'fonts')).filter(f => f.endsWith('.ttf')).map(f => 'fonts/' + f),
   ...readdirSync(join(ROOT, 'icons')).map(f => 'icons/' + f),
+  ...(existsSync(join(ROOT, 'voices')) ? readdirSync(join(ROOT, 'voices')).map(f => 'voices/' + f) : []),
 ];
 for (const f of need) if (!files.includes(f)) bad(`sw.js does not keep ${f} for offline use`);
 console.log(`  version ${v1}, ${files.length} files kept offline`);
+
+console.log('Built-in voice');
+if (existsSync(join(ROOT, 'voices/voices.json'))) {
+  const vj = JSON.parse(read('voices/voices.json'));
+  const packFile = join(ROOT, 'voices', vj.file || '-');
+  const size = existsSync(packFile) ? statSync(packFile).size : -1;
+  if (size < 0) bad(`voices.json names a missing file: ${vj.file}`);
+  const usedKeys = new Set(usedVoiceKeys());
+  const unused = [];
+  for (const [k, [a, n]] of Object.entries(vj.items)) {
+    if (!usedKeys.has(k)) unused.push(k);
+    if (!(a >= 0 && n > 0 && a + n <= size)) bad(`built-in voice ${k} lies outside ${vj.file}`);
+  }
+  if (unused.length) warn(`not used by the app any more (run tools/voicepack.mjs again): ${unused.join('  ')}`);
+  const without = [...usedKeys].filter(k => !vj.items[k]);
+  console.log(`  ${Object.keys(vj.items).length} recordings in ${vj.file} (${(size / 1048576).toFixed(1)} MB)`);
+  if (without.length) console.log(`  without a built-in voice (${without.length}): ${without.join('  ')}`);
+} else console.log('  none (the app asks the parents to record)');
 
 console.log(errors ? `\n${errors} problem(s) found.` : '\nAll good.');
 process.exit(errors ? 1 : 0);
