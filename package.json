@@ -1,0 +1,9 @@
+{
+  "name": "elipbe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "serve": "python tools/serve.py 8765"
+  }
+}

@@ -1,0 +1,9 @@
+# test files and voice exports never go into the repo
+_compare/
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+elipbe-voices-*.json
+.claude/

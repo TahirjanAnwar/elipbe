@@ -1,0 +1,248 @@
+// Elipbe content: the 32 letters, the teaching order, words, sentences and praise.
+// Uyghur Arabic script (UEY). Every word must use real Uyghur letters only (tools/check.mjs checks this).
+
+// The alphabet in its own order. ch = the base letter, alpha = how it is written alone at the
+// start of a word (vowels sit on the hamza "chair" ئ), name = the letter's Uyghur name.
+export const LETTERS = [
+  { id: 'a',  ch: 'ا', alpha: 'ئا', name: 'ئا', lat: 'a',  v: true, word: 'ئالما' },
+  { id: 'e',  ch: 'ە', alpha: 'ئە', name: 'ئە', lat: 'e',  v: true, word: 'ئەتىرگۈل' },
+  { id: 'b',  ch: 'ب', alpha: 'ب',  name: 'بې', lat: 'b',  word: 'بېلىق' },
+  { id: 'p',  ch: 'پ', alpha: 'پ',  name: 'پې', lat: 'p',  word: 'پىل' },
+  { id: 't',  ch: 'ت', alpha: 'ت',  name: 'تې', lat: 't',  word: 'توشقان' },
+  { id: 'j',  ch: 'ج', alpha: 'ج',  name: 'جې', lat: 'j',  word: 'جۈجە' },
+  { id: 'ch', ch: 'چ', alpha: 'چ',  name: 'چې', lat: 'ch', word: 'چاشقان' },
+  { id: 'x',  ch: 'خ', alpha: 'خ',  name: 'خې', lat: 'x',  word: 'خوراز' },
+  { id: 'd',  ch: 'د', alpha: 'د',  name: 'دې', lat: 'd',  word: 'دادا' },
+  { id: 'r',  ch: 'ر', alpha: 'ر',  name: 'رې', lat: 'r',  word: 'رەڭ' },
+  { id: 'z',  ch: 'ز', alpha: 'ز',  name: 'زې', lat: 'z',  word: 'قىز' },
+  { id: 'zh', ch: 'ژ', alpha: 'ژ',  name: 'ژې', lat: 'zh', word: 'ژىراپ' },
+  { id: 's',  ch: 'س', alpha: 'س',  name: 'سې', lat: 's',  word: 'سۈت' },
+  { id: 'sh', ch: 'ش', alpha: 'ش',  name: 'شې', lat: 'sh', word: 'شىر' },
+  { id: 'gh', ch: 'غ', alpha: 'غ',  name: 'غې', lat: 'gh', word: 'تاغ' },
+  { id: 'f',  ch: 'ف', alpha: 'ف',  name: 'فې', lat: 'f',  word: 'فۇتبول' },
+  { id: 'q',  ch: 'ق', alpha: 'ق',  name: 'قې', lat: 'q',  word: 'قۇش' },
+  { id: 'k',  ch: 'ك', alpha: 'ك',  name: 'كې', lat: 'k',  word: 'كىتاب' },
+  { id: 'g',  ch: 'گ', alpha: 'گ',  name: 'گې', lat: 'g',  word: 'گۈل' },
+  { id: 'ng', ch: 'ڭ', alpha: 'ڭ',  name: 'ڭې', lat: 'ng', word: 'دېڭىز' },
+  { id: 'l',  ch: 'ل', alpha: 'ل',  name: 'لې', lat: 'l',  word: 'لىمون' },
+  { id: 'm',  ch: 'م', alpha: 'م',  name: 'مې', lat: 'm',  word: 'مۈشۈك' },
+  { id: 'n',  ch: 'ن', alpha: 'ن',  name: 'نې', lat: 'n',  word: 'نان' },
+  { id: 'h',  ch: 'ھ', alpha: 'ھ',  name: 'ھې', lat: 'h',  word: 'ھەرە' },
+  { id: 'o',  ch: 'و', alpha: 'ئو', name: 'ئو', lat: 'o',  v: true, word: 'ئوت' },
+  { id: 'u',  ch: 'ۇ', alpha: 'ئۇ', name: 'ئۇ', lat: 'u',  v: true, word: 'ئۇيقۇ' },
+  { id: 'oe', ch: 'ۆ', alpha: 'ئۆ', name: 'ئۆ', lat: 'ö',  v: true, word: 'ئۆي' },
+  { id: 'ue', ch: 'ۈ', alpha: 'ئۈ', name: 'ئۈ', lat: 'ü',  v: true, word: 'ئۈزۈم' },
+  { id: 'w',  ch: 'ۋ', alpha: 'ۋ',  name: 'ۋې', lat: 'w',  word: 'ۋېلىسىپىت' },
+  { id: 'ee', ch: 'ې', alpha: 'ئې', name: 'ئې', lat: 'é',  v: true, word: 'ئېيىق' },
+  { id: 'i',  ch: 'ى', alpha: 'ئى', name: 'ئى', lat: 'i',  v: true, word: 'ئىت' },
+  { id: 'y',  ch: 'ي', alpha: 'ي',  name: 'يې', lat: 'y',  word: 'يۇلتۇز' },
+];
+export const BY_ID = Object.fromEntries(LETTERS.map(l => [l.id, l]));
+export const BY_CH = Object.fromEntries(LETTERS.map(l => [l.ch, l]));
+
+// Teaching order: not A to Z, but letters that make real words fast.
+// After each group the child can read the group's word.
+export const GROUPS = [
+  { ids: ['a', 'n', 't', 'd', 'l', 'm'], word: 'دادا' },
+  { ids: ['e', 'b', 'r', 'i', 'k'], word: 'كىتاب' },
+  { ids: ['y', 'o', 'u', 's', 'q'], word: 'قوي' },
+  { ids: ['sh', 'z', 'oe', 'ue', 'g'], word: 'گۈل' },
+  { ids: ['ch', 'j', 'x', 'p', 'h'], word: 'چاي' },
+  { ids: ['ee', 'w', 'ng', 'gh', 'f', 'zh'], word: 'بېلىق' },
+];
+export const ORDER = GROUPS.flatMap(g => g.ids);
+export const VOWEL_ORDER = ['a', 'e', 'i', 'o', 'u', 'oe', 'ue', 'ee'].map(id => BY_ID[id].ch);
+export const CONSONANT_ORDER = ORDER.filter(id => !BY_ID[id].v).map(id => BY_ID[id].ch);
+
+// Letters that look alike (harder choices for the big children).
+export const SIMILAR = [
+  ['ب', 'پ', 'ت', 'ن', 'ي'], ['ج', 'چ', 'خ'], ['د', 'ر', 'ز', 'ژ'], ['س', 'ش'], ['ف', 'ق'],
+  ['ك', 'گ', 'ڭ', 'ل'], ['و', 'ۇ', 'ۆ', 'ۈ', 'ۋ'], ['ى', 'ې', 'ي'], ['ا', 'ە', 'ھ'], ['غ', 'ق'], ['م', 'ھ'],
+];
+
+// Words: [Uyghur, picture, English, Dutch, Turkish, Arabic]. A picture can be an emoji or a number.
+const W = [
+  // family
+  ['ئانا', '👩', 'mother', 'moeder', 'anne', 'أم'],
+  ['دادا', '👨', 'father', 'vader', 'baba', 'أب'],
+  ['موما', '👵', 'grandmother', 'oma', 'büyükanne', 'جدة'],
+  ['بوۋا', '👴', 'grandfather', 'opa', 'büyükbaba', 'جد'],
+  ['بالا', '🧒', 'child', 'kind', 'çocuk', 'طفل'],
+  ['بوۋاق', '👶', 'baby', 'baby', 'bebek', 'رضيع'],
+  ['قىز', '👧', 'girl', 'meisje', 'kız', 'بنت'],
+  ['ئوغۇل', '👦', 'boy', 'jongen', 'erkek çocuk', 'ولد'],
+  ['ئاكا', '', 'older brother', 'grote broer', 'ağabey', 'الأخ الأكبر'],
+  ['ئۇكا', '', 'younger brother', 'jongere broer', 'erkek kardeş', 'الأخ الأصغر'],
+  ['ھەدە', '', 'older sister', 'grote zus', 'abla', 'الأخت الكبرى'],
+  ['سىڭىل', '', 'younger sister', 'jongere zus', 'kız kardeş', 'الأخت الصغرى'],
+  // animals
+  ['ئات', '🐴', 'horse', 'paard', 'at', 'حصان'],
+  ['ئىت', '🐶', 'dog', 'hond', 'köpek', 'كلب'],
+  ['مۈشۈك', '🐱', 'cat', 'kat', 'kedi', 'قطة'],
+  ['بېلىق', '🐟', 'fish', 'vis', 'balık', 'سمكة'],
+  ['قۇش', '🐦', 'bird', 'vogel', 'kuş', 'طائر'],
+  ['شىر', '🦁', 'lion', 'leeuw', 'aslan', 'أسد'],
+  ['پىل', '🐘', 'elephant', 'olifant', 'fil', 'فيل'],
+  ['تۆگە', '🐫', 'camel', 'kameel', 'deve', 'جمل'],
+  ['قوي', '🐑', 'sheep', 'schaap', 'koyun', 'خروف'],
+  ['توشقان', '🐰', 'rabbit', 'konijn', 'tavşan', 'أرنب'],
+  ['چاشقان', '🐭', 'mouse', 'muis', 'fare', 'فأر'],
+  ['پاقا', '🐸', 'frog', 'kikker', 'kurbağa', 'ضفدع'],
+  ['ھەرە', '🐝', 'bee', 'bij', 'arı', 'نحلة'],
+  ['جۈجە', '🐥', 'chick', 'kuiken', 'civciv', 'كتكوت'],
+  ['خوراز', '🐓', 'rooster', 'haan', 'horoz', 'ديك'],
+  ['توخۇ', '🐔', 'chicken', 'kip', 'tavuk', 'دجاجة'],
+  ['ئېيىق', '🐻', 'bear', 'beer', 'ayı', 'دب'],
+  ['ژىراپ', '🦒', 'giraffe', 'giraf', 'zürafa', 'زرافة'],
+  ['ئۆردەك', '🦆', 'duck', 'eend', 'ördek', 'بطة'],
+  ['يىلان', '🐍', 'snake', 'slang', 'yılan', 'ثعبان'],
+  ['بۆرە', '🐺', 'wolf', 'wolf', 'kurt', 'ذئب'],
+  ['تۈلكە', '🦊', 'fox', 'vos', 'tilki', 'ثعلب'],
+  ['مايمۇن', '🐒', 'monkey', 'aap', 'maymun', 'قرد'],
+  ['كالا', '🐄', 'cow', 'koe', 'inek', 'بقرة'],
+  ['كېپىنەك', '🦋', 'butterfly', 'vlinder', 'kelebek', 'فراشة'],
+  ['تاشپاقا', '🐢', 'turtle', 'schildpad', 'kaplumbağa', 'سلحفاة'],
+  ['يولۋاس', '🐯', 'tiger', 'tijger', 'kaplan', 'نمر'],
+  ['ئېشەك', '', 'donkey', 'ezel', 'eşek', 'حمار'],
+  // food
+  ['ئالما', '🍎', 'apple', 'appel', 'elma', 'تفاحة'],
+  ['نان', '🍞', 'bread', 'brood', 'ekmek', 'خبز'],
+  ['ئۈزۈم', '🍇', 'grapes', 'druiven', 'üzüm', 'عنب'],
+  ['سۈت', '🥛', 'milk', 'melk', 'süt', 'حليب'],
+  ['چاي', '🍵', 'tea', 'thee', 'çay', 'شاي'],
+  ['سۇ', '💧', 'water', 'water', 'su', 'ماء'],
+  ['تۇخۇم', '🥚', 'egg', 'ei', 'yumurta', 'بيضة'],
+  ['گۆش', '🍖', 'meat', 'vlees', 'et', 'لحم'],
+  ['لىمون', '🍋', 'lemon', 'citroen', 'limon', 'ليمون'],
+  ['نەشپۈت', '🍐', 'pear', 'peer', 'armut', 'كمثرى'],
+  ['قوغۇن', '🍈', 'melon', 'meloen', 'kavun', 'شمام'],
+  ['تاۋۇز', '🍉', 'watermelon', 'watermeloen', 'karpuz', 'بطيخ'],
+  ['شاپتۇل', '🍑', 'peach', 'perzik', 'şeftali', 'خوخ'],
+  ['بانان', '🍌', 'banana', 'banaan', 'muz', 'موز'],
+  ['ئاپېلسىن', '🍊', 'orange', 'sinaasappel', 'portakal', 'برتقال'],
+  ['قوناق', '🌽', 'corn', 'maïs', 'mısır', 'ذرة'],
+  ['سەۋزە', '🥕', 'carrot', 'wortel', 'havuç', 'جزر'],
+  ['پەمىدۇر', '🍅', 'tomato', 'tomaat', 'domates', 'طماطم'],
+  ['كەمپۈت', '🍬', 'candy', 'snoepje', 'şeker', 'حلوى'],
+  ['پولۇ', '🍚', 'polo (rice dish)', 'polo (rijstgerecht)', 'pilav', 'بولو (أرز)'],
+  ['لەغمەن', '🍜', 'lagman noodles', 'lagman (noedels)', 'lagman (erişte)', 'لغمان'],
+  ['سامسا', '🥟', 'samsa', 'samsa', 'samsa', 'سمسة'],
+  ['تۇز', '🧂', 'salt', 'zout', 'tuz', 'ملح'],
+  // nature
+  ['ئاي', '🌙', 'moon', 'maan', 'ay', 'قمر'],
+  ['قۇياش', '☀️', 'sun', 'zon', 'güneş', 'شمس'],
+  ['يۇلتۇز', '⭐', 'star', 'ster', 'yıldız', 'نجمة'],
+  ['قار', '❄️', 'snow', 'sneeuw', 'kar', 'ثلج'],
+  ['يامغۇر', '🌧️', 'rain', 'regen', 'yağmur', 'مطر'],
+  ['بۇلۇت', '☁️', 'cloud', 'wolk', 'bulut', 'سحابة'],
+  ['ئوت', '🔥', 'fire', 'vuur', 'ateş', 'نار'],
+  ['گۈل', '🌸', 'flower', 'bloem', 'çiçek', 'زهرة'],
+  ['ئەتىرگۈل', '🌹', 'rose', 'roos', 'gül', 'وردة'],
+  ['دەرەخ', '🌳', 'tree', 'boom', 'ağaç', 'شجرة'],
+  ['يوپۇرماق', '🍃', 'leaf', 'blad', 'yaprak', 'ورقة شجر'],
+  ['تاغ', '⛰️', 'mountain', 'berg', 'dağ', 'جبل'],
+  ['دېڭىز', '🌊', 'sea', 'zee', 'deniz', 'بحر'],
+  ['ئاسمان', '', 'sky', 'lucht', 'gökyüzü', 'سماء'],
+  ['ھاۋا', '', 'air, weather', 'lucht, weer', 'hava', 'هواء، طقس'],
+  ['تاش', '', 'stone', 'steen', 'taş', 'حجر'],
+  ['يەر', '', 'earth, ground', 'aarde, grond', 'yer', 'أرض'],
+  // home and things
+  ['ئۆي', '🏠', 'house', 'huis', 'ev', 'بيت'],
+  ['ئىشىك', '🚪', 'door', 'deur', 'kapı', 'باب'],
+  ['كىتاب', '📖', 'book', 'boek', 'kitap', 'كتاب'],
+  ['قەلەم', '✏️', 'pencil', 'potlood', 'kalem', 'قلم'],
+  ['سائەت', '⏰', 'clock', 'klok', 'saat', 'ساعة'],
+  ['توپ', '🏀', 'ball', 'bal', 'top', 'كرة'],
+  ['ۋېلىسىپىت', '🚲', 'bicycle', 'fiets', 'bisiklet', 'دراجة'],
+  ['ماشىنا', '🚗', 'car', 'auto', 'araba', 'سيارة'],
+  ['ئايروپىلان', '✈️', 'airplane', 'vliegtuig', 'uçak', 'طائرة'],
+  ['كېمە', '🚢', 'ship', 'schip', 'gemi', 'سفينة'],
+  ['پويىز', '🚂', 'train', 'trein', 'tren', 'قطار'],
+  ['فۇتبول', '⚽', 'football', 'voetbal', 'futbol', 'كرة القدم'],
+  ['تېلېفون', '📱', 'phone', 'telefoon', 'telefon', 'هاتف'],
+  ['كۆزەينەك', '👓', 'glasses', 'bril', 'gözlük', 'نظارة'],
+  ['ئاچقۇچ', '🔑', 'key', 'sleutel', 'anahtar', 'مفتاح'],
+  ['خەت', '✉️', 'letter (mail)', 'brief', 'mektup', 'رسالة'],
+  ['پۇل', '💰', 'money', 'geld', 'para', 'نقود'],
+  ['رەڭ', '🎨', 'colour', 'kleur', 'renk', 'لون'],
+  ['قورچاق', '🧸', 'toy, doll', 'speelgoed, pop', 'oyuncak', 'دمية'],
+  ['دۇتار', '', 'dutar (instrument)', 'dutar (instrument)', 'dutar (çalgı)', 'دوتار (آلة موسيقية)'],
+  ['دوپپا', '', 'doppa (Uyghur hat)', 'doppa (Oeigoerse muts)', 'doppa (Uygur takkesi)', 'دوبّا (قبعة أويغورية)'],
+  // body
+  ['كۆز', '👁️', 'eye', 'oog', 'göz', 'عين'],
+  ['قۇلاق', '👂', 'ear', 'oor', 'kulak', 'أذن'],
+  ['بۇرۇن', '👃', 'nose', 'neus', 'burun', 'أنف'],
+  ['ئېغىز', '👄', 'mouth', 'mond', 'ağız', 'فم'],
+  ['قول', '✋', 'hand', 'hand', 'el', 'يد'],
+  ['پۇت', '🦶', 'foot', 'voet', 'ayak', 'قدم'],
+  ['چىش', '🦷', 'tooth', 'tand', 'diş', 'سن'],
+  ['تىل', '👅', 'tongue, language', 'tong, taal', 'dil', 'لسان'],
+  ['باش', '', 'head', 'hoofd', 'baş', 'رأس'],
+  ['چاچ', '', 'hair', 'haar', 'saç', 'شعر'],
+  // colours
+  ['قىزىل', '❤️', 'red', 'rood', 'kırmızı', 'أحمر'],
+  ['سېرىق', '💛', 'yellow', 'geel', 'sarı', 'أصفر'],
+  ['يېشىل', '💚', 'green', 'groen', 'yeşil', 'أخضر'],
+  ['كۆك', '💙', 'blue', 'blauw', 'mavi', 'أزرق'],
+  ['قارا', '🖤', 'black', 'zwart', 'siyah', 'أسود'],
+  ['ئاق', '⚪', 'white', 'wit', 'beyaz', 'أبيض'],
+  // numbers
+  ['بىر', '1', 'one', 'een', 'bir', 'واحد'],
+  ['ئىككى', '2', 'two', 'twee', 'iki', 'اثنان'],
+  ['ئۈچ', '3', 'three', 'drie', 'üç', 'ثلاثة'],
+  ['تۆت', '4', 'four', 'vier', 'dört', 'أربعة'],
+  ['بەش', '5', 'five', 'vijf', 'beş', 'خمسة'],
+  ['ئالتە', '6', 'six', 'zes', 'altı', 'ستة'],
+  ['يەتتە', '7', 'seven', 'zeven', 'yedi', 'سبعة'],
+  ['سەككىز', '8', 'eight', 'acht', 'sekiz', 'ثمانية'],
+  ['توققۇز', '9', 'nine', 'negen', 'dokuz', 'تسعة'],
+  ['ئون', '10', 'ten', 'tien', 'on', 'عشرة'],
+  // small everyday words
+  ['سالام', '👋', 'hello', 'hallo', 'merhaba', 'مرحباً'],
+  ['رەھمەت', '', 'thank you', 'dank je', 'teşekkürler', 'شكراً'],
+  ['ھەئە', '', 'yes', 'ja', 'evet', 'نعم'],
+  ['ياق', '', 'no', 'nee', 'hayır', 'لا'],
+  ['ياخشى', '👍', 'good', 'goed', 'iyi', 'جيد'],
+  ['ئۇيقۇ', '😴', 'sleep', 'slaap', 'uyku', 'نوم'],
+  ['ئوقۇ', '', 'read!', 'lees!', 'oku!', 'اقرأ!'],
+  ['يېز', '', 'write!', 'schrijf!', 'yaz!', 'اكتب!'],
+  ['ئوينا', '', 'play!', 'speel!', 'oyna!', 'العب!'],
+  ['كەل', '', 'come!', 'kom!', 'gel!', 'تعال!'],
+  ['يە', '', 'eat!', 'eet!', 'ye!', 'كُل!'],
+  ['ئىچ', '', 'drink!', 'drink!', 'iç!', 'اشرب!'],
+  ['كۈن', '', 'day', 'dag', 'gün', 'يوم'],
+  ['تۈن', '', 'night', 'nacht', 'gece', 'ليل'],
+  ['يىل', '', 'year', 'jaar', 'yıl', 'سنة'],
+  ['سۆز', '', 'word', 'woord', 'söz, kelime', 'كلمة'],
+  ['جان', '', 'dear, soul', 'lieverd, ziel', 'can', 'روح، عزيزي'],
+];
+export const WORDS = W.map(([u, e, en, nl, tr, ar]) => ({ u, e, m: { en, nl, tr, ar } }));
+export const WORD = Object.fromEntries(WORDS.map(w => [w.u, w]));
+
+// Short sentences for the big children (Join & read, last level).
+const SN = [
+  ['ئانا نان ئالدى.', '👩🍞', 'Mother bought bread.', 'Mama kocht brood.', 'Annem ekmek aldı.', 'اشترت الأم خبزاً.'],
+  ['دادا چاي ئىچتى.', '👨🍵', 'Father drank tea.', 'Papa dronk thee.', 'Babam çay içti.', 'شرب الأب الشاي.'],
+  ['مۈشۈك سۈت ئىچتى.', '🐱🥛', 'The cat drank milk.', 'De kat dronk melk.', 'Kedi süt içti.', 'شربت القطة الحليب.'],
+  ['قۇش ئۇچتى.', '🐦', 'The bird flew.', 'De vogel vloog.', 'Kuş uçtu.', 'طار الطائر.'],
+  ['بالا توپ ئوينىدى.', '🧒🏀', 'The child played ball.', 'Het kind speelde met de bal.', 'Çocuk top oynadı.', 'لعب الطفل بالكرة.'],
+  ['ئاسماندا ئاي بار.', '🌙', 'There is a moon in the sky.', 'Er staat een maan aan de hemel.', 'Gökyüzünde ay var.', 'في السماء قمر.'],
+  ['ئالما قىزىل.', '🍎', 'The apple is red.', 'De appel is rood.', 'Elma kırmızı.', 'التفاحة حمراء.'],
+  ['بېلىق سۇدا ياشايدۇ.', '🐟💧', 'Fish live in water.', 'Vissen leven in het water.', 'Balık suda yaşar.', 'يعيش السمك في الماء.'],
+  ['بۇ مېنىڭ ئۆيۈم.', '🏠', 'This is my house.', 'Dit is mijn huis.', 'Bu benim evim.', 'هذا بيتي.'],
+  ['ئاكام كىتاب ئوقۇۋاتىدۇ.', '📖', 'My brother is reading a book.', 'Mijn broer leest een boek.', 'Ağabeyim kitap okuyor.', 'أخي يقرأ كتاباً.'],
+  ['سىڭلىم گۈل سىزدى.', '🌸', 'My sister drew a flower.', 'Mijn zusje tekende een bloem.', 'Kız kardeşim çiçek çizdi.', 'رسمت أختي زهرة.'],
+  ['مەن ئۇيغۇرچە ئوقۇيمەن.', '📖', 'I read Uyghur.', 'Ik lees Oeigoers.', 'Uygurca okuyorum.', 'أنا أقرأ الأويغورية.'],
+];
+export const SENTENCES = SN.map(([u, e, en, nl, tr, ar]) => ({ u, e, m: { en, nl, tr, ar } }));
+
+// Praise and "try again", shown as text and spoken when a parent has recorded them.
+export const PRAISE = [
+  { k: 'P:1', u: 'بارىكاللا!', lat: 'barikalla!' },
+  { k: 'P:2', u: 'ئاپىرىن!', lat: 'apirin!' },
+  { k: 'P:3', u: 'ناھايىتى ياخشى!', lat: 'nahayiti yaxshi!' },
+  { k: 'P:4', u: 'توغرا!', lat: 'toghra!' },
+];
+export const TRY_AGAIN = { k: 'P:5', u: 'يەنە بىر قېتىم', lat: 'yene bir qétim' };
+
+export const AVATARS = ['🦊', '🐼', '🐯', '🐸', '🦁', '🐰', '🐨', '🐧', '🦄', '🐻', '🐱', '🐶'];
