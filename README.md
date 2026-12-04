@@ -72,8 +72,9 @@ Then open http://localhost:8765.
 - `js/lesson.js`, `js/read.js`, `js/games.js`, `js/parent.js`, `js/app.js`: the screens.
 - `js/update.js`, `sw.js`, `version.json`: offline use and the update button.
 - `voices/`: the built-in voice: all recordings in one MP3 file, and `voices.json` (where each one is).
-- `fonts/`: the Uyghur fonts. `icons/`: app icons.
-- `tools/`: the check script, the voice pack builder and a small test server.
+- `fonts/`: the Uyghur fonts. `icons/`: app icons (the white crescent and star of the Kök Bayraq).
+- `tools/`: the check script, the voice pack builder, the icon maker (`make_icons.py`), the font fix
+  (`fontjoiners.py`) and a small test server.
 
 ## Credits
 
@@ -81,7 +82,8 @@ Then open http://localhost:8765.
   [Heriplerni Qoshup Oqush](https://github.com/tuprak100/Heriplerni_Qoshup_Oqush2) by tuprak100 (Apache-2.0).
   No pictures, sounds or code were copied from it.
 - Fonts: UKIJ Tuz Qara, UKIJ Elipbe and UKIJ Elipbe Chekitlik by the Uyghur Computer Science Association (UKIJ),
-  OFL-1.1 or LGPL-3. See `fonts/UKIJ-LICENSE.txt`.
+  OFL-1.1 or LGPL-3. See `fonts/UKIJ-LICENSE.txt`. One change: an empty, zero-width glyph for the joiner
+  characters, so that Safari keeps the letters of coloured words joined.
 - Icons: shapes from [Tabler Icons](https://tabler.io/icons) (MIT).
 - Voice: the recordings in `voices/` are the author's own voice, made for this app. Please do not reuse them
   anywhere else.

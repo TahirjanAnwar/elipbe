@@ -1,9 +1,9 @@
 // Elipbe (ئېلىپبە): start-up, "Who is learning?", a child's home screen and the sticker book.
-import { register, go, back, show } from './nav.js';
+import { register, go, back, show, rerender } from './nav.js';
 import { t, applyLang } from './i18n.js';
 import { S, profile, weekStars, streak, learnedIds } from './store.js';
 import { BY_ID, LETTERS, WORD } from './data.js';
-import { colorSyllables, randomColors } from './uy.js';
+import { colorSyllables, randomColors, setPiecesOK, ZWJ } from './uy.js';
 import { h, icon, topbar, dual } from './ui.js';
 import { loadVoiceKeys, anyVoice, playVoice, play } from './sound.js';
 import { nextLetterId, wordKey } from './learn.js';
@@ -15,10 +15,16 @@ import './lesson.js';
 import './read.js';
 
 // ---------- who is learning? ----------
+// The white crescent and star of the Kök Bayraq (the East Turkistan flag), left of the name.
+const MOON = '<svg viewBox="0 0 96 68"><path d="M58.35 17.957A30 30 0 1 0 58.35 50.043A24 24 0 1 1 58.35 17.957Z"/>'
+  + '<path d="M63.6 34L73.55 30.77L73.55 20.3L79.7 28.77L89.65 25.54L83.5 34L89.65 42.46L79.7 39.23L73.55 47.7L73.55 37.23Z"/></svg>';
+
 register('profiles', root => {
   const kids = S().profiles;
   root.append(h('header', { class: 'hero' },
-    h('h1', { class: 'ug logo', dir: 'rtl', html: colorSyllables('ئېلىپبە') }),
+    h('div', { class: 'brand' },
+      h('span', { class: 'moon', 'aria-hidden': 'true', html: MOON }),
+      h('h1', { class: 'ug logo', dir: 'rtl', html: colorSyllables('ئېلىپبە') })),
     h('p', { class: 'sub' }, t('appSub'))));
   root.append(updateBanner());
   root.append(h('h2', { class: 'who center' }, t('who')));
@@ -103,11 +109,27 @@ register('stickers', (root, { pid }) => {
 });
 
 // ---------- start ----------
+// Can this browser keep a word joined when it is cut into coloured pieces? The cut word must be
+// as wide as the whole one (letters shown on their own are much wider). If not, show words whole.
+async function checkPieces() {
+  try { await document.fonts.load('700 40px "Elipbe Read"', 'ب'); } catch { return; }
+  const probe = html => h('span', { class: 'ug', dir: 'rtl', 'aria-hidden': 'true', html,
+    style: 'position:absolute;top:-999px;visibility:hidden;white-space:nowrap;font-size:40px' });
+  const all = probe('ببب');
+  const cut = probe(`<span>ب${ZWJ}</span><span style="color:#E53935">${ZWJ}ب${ZWJ}</span><span>${ZWJ}ب</span>`);
+  document.body.append(all, cut);
+  const a = all.getBoundingClientRect().width, b = cut.getBoundingClientRect().width;
+  all.remove();
+  cut.remove();
+  if (a > 0 && Math.abs(b - a) > a * 0.15) { setPiecesOK(false); rerender(); }
+}
+
 async function boot() {
   applyLang();
   await loadVoiceKeys();
   history.replaceState({ name: 'profiles', params: {} }, '');
   show('profiles');
+  checkPieces();
   registerSW();
   autoCheck();
 }

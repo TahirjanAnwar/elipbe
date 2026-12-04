@@ -1,6 +1,8 @@
 UKIJ fonts (UKIJ Tuz Qara, UKIJ Tuz Qara Bold, UKIJ Elipbe, UKIJ Elipbe_Chekitlik)
 from the Debian package fonts-ukij-uyghur 20110217-4 (https://packages.debian.org/source/sid/fonts-ukij-uyghur).
-The files are unchanged. Their copyright and license (OFL-1.1 or LGPL-3) follow, as Debian ships them.
+Changed for Elipbe (2026-12-04): an empty, zero-width glyph was added for U+200C-U+200F (the joiner
+characters), so that Safari keeps the letters of coloured words joined (see tools/fontjoiners.py).
+Nothing else was changed. Their copyright and license (OFL-1.1 or LGPL-3) follow, as Debian ships them.
 
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: 

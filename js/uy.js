@@ -72,6 +72,12 @@ function piece(cs, a, b, cls, style) {
   return `<span class="${cls}"${style ? ` style="${style}"` : ''}>${esc(s)}</span>`;
 }
 
+// Coloured pieces only work where the browser keeps a word joined across <span>s. app.js checks
+// this once at start; where it does not, words are shown whole, in one colour, so they stay readable.
+let piecesOK = true;
+export const setPiecesOK = ok => { piecesOK = ok; };
+const whole = (word, color) => `<span class="pc"${color ? ` style="color:${color}"` : ''}>${esc(word)}</span>`;
+
 // Colours for the pieces: picked at random for every card. Neighbours are always clearly
 // different colours (far apart on the colour wheel), so the pieces stand out.
 export const PALETTE = ['#E53935', '#1E6FD9', '#2E9E44', '#8E24AA', '#EF6C00', '#00897B', '#D81B60', '#6D4C41', '#3949AB'];
@@ -112,12 +118,14 @@ function vowelRuns(cs) {
 
 // A word with vowels in one colour and consonants in another (Join & read levels 1 to 3).
 export function colorVowels(word, colors = randomColors(2)) {
+  if (!piecesOK) return whole(word, colors[0]);
   const cs = chars(word);
   return vowelRuns(cs).map(r => piece(cs, r.a, r.b, 'pc', `color:${r.k === 'v' ? colors[0] : colors[1]}`)).join('');
 }
 
 // A word with every syllable in its own colour (levels 4 to 6 and sentences).
 export function colorSyllables(word, colors) {
+  if (!piecesOK) return whole(word, (colors || randomColors(1))[0]);
   const cs = chars(word);
   const syl = syllables(word);
   colors = colors || randomColors(syl.length);
@@ -143,6 +151,7 @@ export function colorSentence(text) {
 // A word with one letter highlighted (for a vowel, its chair ئ is highlighted too;
 // in لا both letters light up, because لا is one shape).
 export function highlight(word, ch, cls = 'hl') {
+  if (!piecesOK) return whole(word);
   const cs = chars(word);
   const hit = cs.map((c, i) => c === ch || (c === HAMZA && cs[i + 1] === ch && VOWELS.has(ch)));
   cs.forEach((c, i) => { if (lamAlef(cs, i) && (hit[i] || hit[i + 1])) hit[i] = hit[i + 1] = true; });
