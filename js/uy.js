@@ -25,6 +25,21 @@ export function forms(ch) {
   return { alone: ch, start: ch, middle: ZWJ + ch, end: ZWJ + ch };
 }
 
+// A vowel's shapes in words, as the Uyghur first-reading books show them, with and without the
+// chair ئ (a vowel that starts a word or a syllable sits on it: ئالما، ئۈنئالغۇ). In groups:
+// ا ە و ۇ ۆ ۈ never join the next letter, so they have 4 shapes: ئا ا ـا ـئا.
+// ې ى do, so they have 8, in pairs: ئىـ ىـ | ـىـ ـئىـ | ـى ى | ـئى ئى.
+export function vowelForms(ch) {
+  const H = HAMZA, J = ZWJ;
+  if (!DUAL.has(ch)) return [[['start', H + ch], ['alone', ch], ['joined', J + ch], ['middle', J + H + ch]]];
+  return [
+    [['start', H + ch + J], ['start', ch + J]],
+    [['middle', J + ch + J], ['middle', J + H + ch + J]],
+    [['end', J + ch], ['alone', ch]],
+    [['end', J + H + ch], ['alone', H + ch]],
+  ];
+}
+
 // Uyghur Latin (ULY) for a word or sentence.
 export function latin(text) {
   const cs = chars(text);

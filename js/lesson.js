@@ -3,7 +3,7 @@ import { register, go, back } from './nav.js';
 import { t, meaning } from './i18n.js';
 import { profile, isBig, markLearned, addStars, learnedIds } from './store.js';
 import { BY_ID, GROUPS, WORDS, WORD } from './data.js';
-import { forms, latin, highlight, colorSyllables, randomColors, esc, lettersOf, chars, HAMZA, VOWELS } from './uy.js';
+import { forms, vowelForms, latin, highlight, colorSyllables, randomColors, esc, lettersOf, chars, HAMZA, VOWELS } from './uy.js';
 import { h, icon, topbar, celebrate, shuffle, pick, dual, sleep, add } from './ui.js';
 import { play, playVoice, hasVoice } from './sound.js';
 import { traceBoard } from './trace.js';
@@ -106,9 +106,14 @@ register('lesson', (root, { pid, id, from }) => {
   // 1. Listen: the letter, its picture word and its shapes.
   function hear() {
     const [c1] = randomColors(1);
+    // The letter's shapes; a vowel's come in groups (see vowelForms), ې and ى in pairs.
     const f = forms(l.ch);
-    const start = l.v ? HAMZA + f.start : f.start;
-    const shapes = [['fAlone', f.alone], ['fStart', start], ['fMiddle', f.middle], ['fEnd', f.end]];
+    const groups = l.v ? vowelForms(l.ch) : [[['alone', f.alone], ['start', f.start], ['middle', f.middle], ['end', f.end]]];
+    const name = at => ({ alone: t('fAlone'), start: t('fStart'), middle: t('fMiddle'), end: t('fEnd'), joined: t('fJoined') })[at];
+    const card = ([at, s]) => h('div', { class: 'form' }, h('span', { class: 'ug letter', html: esc(s) }), h('small', {}, name(at)));
+    const shapes = groups.length > 1
+      ? h('div', { class: 'forms pairs', dir: 'rtl' }, groups.map(g => h('div', { class: 'pair' }, g.map(card))))
+      : h('div', { class: 'forms', dir: 'rtl' }, groups[0].map(card));
     add(body,
       h('div', { class: 'meet' },
         h('button', { class: 'big-letter', style: `color:${c1}`, onclick: () => playVoice(letterKey(l)), 'aria-label': l.lat },
@@ -120,8 +125,7 @@ register('lesson', (root, { pid, id, from }) => {
         p.latin ? h('small', { class: 'lat' }, latin(w.u)) : null,
         meaning(w) ? h('small', { class: 'muted' }, meaning(w)) : null),
       h('h3', { class: 'center' }, t('forms')),
-      h('div', { class: 'forms', dir: 'rtl' }, shapes.map(([k, s]) =>
-        h('div', { class: 'form' }, h('span', { class: 'ug letter', html: esc(s) }), h('small', {}, t(k))))),
+      shapes,
       l.v ? h('p', { class: 'chair-note' }, t('chair')) : null,
       l.ch === 'ل' ? lamAlef() : null,
       big ? h('div', { class: 'examples' }, examples(l).map(x =>
