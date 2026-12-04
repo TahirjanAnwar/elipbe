@@ -1,7 +1,7 @@
 // Elipbe's service worker: keeps the whole app on the device so it works without internet.
 // A new version is only installed when VERSION below changes; the update button in the app
 // then switches to it. Children's progress and recordings are not stored here and are kept.
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const CACHE = 'elipbe-' + VERSION;
 const FILES = [
   './',
@@ -34,7 +34,7 @@ const FILES = [
   'icons/apple-touch-icon.png',
   'icons/favicon-32.png',
   'voices/voices.json',
-  'voices/voices-1ddd24f0.mp3',
+  'voices/voices-f429767a.mp3',
 ];
 
 // Files with a hash of their content in the name (the voice pack) never change, so a new version
